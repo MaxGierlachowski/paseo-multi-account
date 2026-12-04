@@ -6,7 +6,7 @@
 
 When one account hits its limit, switch to the next and keep going in the same chat, with the whole history.
 
-[![Paseo](https://img.shields.io/badge/Paseo-0.17.x-111827?style=flat-square)](https://paseo.sh)
+[![Paseo](https://img.shields.io/badge/Paseo-0.19.x-111827?style=flat-square)](https://paseo.sh)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-required-D97757?style=flat-square)](https://docs.anthropic.com/en/docs/claude-code)
 [![License](https://img.shields.io/badge/license-Apache%202.0-2563EB?style=flat-square)](LICENSE)
 
@@ -32,7 +32,7 @@ This plugin keeps **one** Claude provider in Paseo and puts any number of logins
 
 ## Requirements
 
-- [Paseo](https://paseo.sh) **0.17.x** (tested with 0.17.3), with plugins enabled
+- [Paseo](https://paseo.sh) **0.19.x** (tested with 0.19.1), with plugins enabled
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (`claude`) on your `PATH`: signing in runs `claude auth login`
 - macOS or Linux. On Linux each login lives in `<CLAUDE_CONFIG_DIR>/.credentials.json`; on macOS in the Keychain
 - `npm` on your `PATH` only when installing from GitHub: Paseo runs `npm ci` once. The release tarball needs neither npm nor network
@@ -115,7 +115,7 @@ More detail, including the internals, is in [OVERVIEW.md](OVERVIEW.md).
 
 ## Good to know
 
-- **Start chats on Claude, not on an account provider.** Account providers are disabled, and a disabled provider's chats don't open (Paseo 0.17 refuses to create them: "Provider is disabled"). If you have chats created directly on one, set `"provider": "claude"` in their records under `~/.paseo/agents/` (top level, `runtimeInfo` and `persistence`) and restart Paseo.
+- **Start chats on Claude, not on an account provider.** Account providers are disabled, and a disabled provider's chats don't open (Paseo 0.17+ refuses to create them: "Provider is disabled"). If you have chats created directly on one, set `"provider": "claude"` in their records under `~/.paseo/agents/` (top level, `runtimeInfo` and `persistence`) and restart Paseo.
 - **No confirmation toast in the header menu.** Paseo's menus can't show one; the button's label changing to the new account is the confirmation.
 - Plugin state (the active account, removed accounts' folders) lives in `~/.paseo/claude-accounts.json`.
 
