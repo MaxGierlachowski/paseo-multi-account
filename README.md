@@ -52,10 +52,10 @@ Paseo asks you to trust the plugin (plugins run unsandboxed), clones it, install
 `npm run release:tarball` builds `dist/paseo-multi-account-<version>.tgz` and a `.sha256` next to it. The tarball holds one folder, `paseo-multi-account/`, with the source and its production `node_modules`; it is platform independent and installs without network or npm. Paseo runs the plugin from the folder you install, so extract it somewhere permanent:
 
 ```sh
-sha256sum -c paseo-multi-account-1.1.0.tgz.sha256
-mkdir -p /opt/vendor/paseo-multi-account/1.1.0
-tar xzf paseo-multi-account-1.1.0.tgz -C /opt/vendor/paseo-multi-account/1.1.0
-paseo plugin install /opt/vendor/paseo-multi-account/1.1.0/paseo-multi-account --home "$PASEO_HOME"
+sha256sum -c paseo-multi-account-1.1.1.tgz.sha256
+mkdir -p /opt/vendor/paseo-multi-account/1.1.1
+tar xzf paseo-multi-account-1.1.1.tgz -C /opt/vendor/paseo-multi-account/1.1.1
+paseo plugin install /opt/vendor/paseo-multi-account/1.1.1/paseo-multi-account --home "$PASEO_HOME"
 paseo plugin ls claude-accounts-usage --home "$PASEO_HOME"    # STATUS: running
 ```
 
@@ -201,7 +201,7 @@ Hosts should not write this file. Use `switch` (below), which also moves open ch
 `bin/paseo-claude-accounts.mjs` calls the plugin's RPCs through the local daemon, the way the `paseo` CLI connects: the address from `$PASEO_HOME/paseo.pid`, the local credential from `$PASEO_HOME/local-credential`. So it runs as the daemon's user, needs the daemon running, and prints JSON (errors on stderr, exit code 1).
 
 ```sh
-ACCOUNTS="node /opt/vendor/paseo-multi-account/1.1.0/paseo-multi-account/bin/paseo-claude-accounts.mjs --home $PASEO_HOME"
+ACCOUNTS="node /opt/vendor/paseo-multi-account/1.1.1/paseo-multi-account/bin/paseo-claude-accounts.mjs --home $PASEO_HOME"
 
 $ACCOUNTS list [--usage] [--force]       # {accounts: [{id,label,configDir,email,active,usage}], activeId, providers}
 $ACCOUNTS add <name> [--id <id>] [--config-dir <dir>]   # {accountId, configDir}
