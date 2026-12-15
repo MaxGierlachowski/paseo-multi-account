@@ -1,7 +1,7 @@
 {
   "name": "paseo-multi-account",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Paseo plugin: several Claude logins behind one Claude provider, with a one-click switch.",
   "license": "Apache-2.0",
   "repository": {
@@ -25,11 +25,11 @@
     "release:tarball": "node scripts/release-tarball.mjs"
   },
   "dependencies": {
-    "@getpaseo/client": "0.19.1",
+    "@getpaseo/client": "0.21.4",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@getpaseo/plugin": "0.19.1",
+    "@getpaseo/plugin": "0.21.4",
     "@types/node": "^26.6.5",
     "@types/react": "19.1.17",
     "react-native": "0.81.5",

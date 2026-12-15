@@ -6,7 +6,7 @@
 
 When one account hits its limit, switch to the next and keep going in the same chat, with the whole history.
 
-[![Paseo](https://img.shields.io/badge/Paseo-0.19.x-111827?style=flat-square)](https://paseo.sh)
+[![Paseo](https://img.shields.io/badge/Paseo-0.19%2B-111827?style=flat-square)](https://paseo.sh)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-required-D97757?style=flat-square)](https://docs.anthropic.com/en/docs/claude-code)
 [![License](https://img.shields.io/badge/license-Apache%202.0-2563EB?style=flat-square)](LICENSE)
 
@@ -32,7 +32,7 @@ This plugin keeps **one** Claude provider in Paseo and puts any number of logins
 
 ## Requirements
 
-- [Paseo](https://paseo.sh) **0.19.x** (tested with 0.19.1), with plugins enabled
+- [Paseo](https://paseo.sh) **0.19 or newer** (tested with 0.21.4), with plugins enabled
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (`claude`) on your `PATH`: signing in runs `claude auth login`
 - macOS or Linux. On Linux each login lives in `<CLAUDE_CONFIG_DIR>/.credentials.json`; on macOS in the Keychain
 - `npm` on your `PATH` only when installing from GitHub: Paseo runs `npm ci` once. The release tarball needs neither npm nor network
@@ -52,10 +52,10 @@ Paseo asks you to trust the plugin (plugins run unsandboxed), clones it, install
 `npm run release:tarball` builds `dist/paseo-multi-account-<version>.tgz` and a `.sha256` next to it. The tarball holds one folder, `paseo-multi-account/`, with the source and its production `node_modules`; it is platform independent and installs without network or npm. Paseo runs the plugin from the folder you install, so extract it somewhere permanent:
 
 ```sh
-sha256sum -c paseo-multi-account-1.1.1.tgz.sha256
-mkdir -p /opt/vendor/paseo-multi-account/1.1.1
-tar xzf paseo-multi-account-1.1.1.tgz -C /opt/vendor/paseo-multi-account/1.1.1
-paseo plugin install /opt/vendor/paseo-multi-account/1.1.1/paseo-multi-account --home "$PASEO_HOME"
+sha256sum -c paseo-multi-account-1.1.2.tgz.sha256
+mkdir -p /opt/vendor/paseo-multi-account/1.1.2
+tar xzf paseo-multi-account-1.1.2.tgz -C /opt/vendor/paseo-multi-account/1.1.2
+paseo plugin install /opt/vendor/paseo-multi-account/1.1.2/paseo-multi-account --home "$PASEO_HOME"
 paseo plugin ls claude-accounts-usage --home "$PASEO_HOME"    # STATUS: running
 ```
 
@@ -201,7 +201,7 @@ Hosts should not write this file. Use `switch` (below), which also moves open ch
 `bin/paseo-claude-accounts.mjs` calls the plugin's RPCs through the local daemon, the way the `paseo` CLI connects: the address from `$PASEO_HOME/paseo.pid`, the local credential from `$PASEO_HOME/local-credential`. So it runs as the daemon's user, needs the daemon running, and prints JSON (errors on stderr, exit code 1).
 
 ```sh
-ACCOUNTS="node /opt/vendor/paseo-multi-account/1.1.1/paseo-multi-account/bin/paseo-claude-accounts.mjs --home $PASEO_HOME"
+ACCOUNTS="node /opt/vendor/paseo-multi-account/1.1.2/paseo-multi-account/bin/paseo-claude-accounts.mjs --home $PASEO_HOME"
 
 $ACCOUNTS list [--usage] [--force]       # {accounts: [{id,label,configDir,email,active,usage}], activeId, providers}
 $ACCOUNTS add <name> [--id <id>] [--config-dir <dir>]   # {accountId, configDir}
