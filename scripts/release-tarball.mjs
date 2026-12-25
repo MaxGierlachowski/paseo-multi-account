@@ -2,7 +2,7 @@
 // Builds dist/paseo-multi-account-<version>.tgz and its .sha256 (sha256sum format).
 //
 // The tarball holds one top-level folder, paseo-multi-account/, with the plugin source and its
-// production node_modules, so `paseo plugin install <extracted dir>` works offline: Paseo
+// production node_modules, bundled into one file per side, so `paseo plugin install <extracted dir>` works offline: Paseo
 // compiles the TypeScript itself and runs no build step for a directory install. Every
 // production dependency is plain JavaScript; the build fails if a native addon shows up, which
 // keeps the tarball platform independent.
@@ -11,6 +11,7 @@ import { createHash } from "node:crypto";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { bundlePlugin } from "./bundle-plugin.mjs";
 
 const NAME = "paseo-multi-account";
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -60,6 +61,8 @@ const native = await nativeFiles(join(top, "node_modules"));
 if (native.length) {
   throw new Error(`Native files would make the tarball platform specific:\n${native.join("\n")}`);
 }
+
+await bundlePlugin(top);
 
 await rm(tarball, { force: true });
 const gnu = execFileSync("tar", ["--version"], { encoding: "utf8" }).includes("GNU tar");
